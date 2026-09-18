@@ -26,5 +26,7 @@ test("keeps cookie and shared catalogue contracts stable", () => {
   for (const locale of SUPPORTED_LOCALES) {
     expect(COMMON_MESSAGES[locale].signIn.length).toBeGreaterThan(0);
     expect(COMMON_MESSAGES[locale].language.length).toBeGreaterThan(0);
+    expect(COMMON_MESSAGES[locale].help.length).toBeGreaterThan(0);
+    expect(COMMON_MESSAGES[locale].liveChat.length).toBeGreaterThan(0);
   }
 });

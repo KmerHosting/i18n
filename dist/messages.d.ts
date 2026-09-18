@@ -9,6 +9,8 @@ export type CommonMessages = {
     signIn: string;
     createAccount: string;
     support: string;
+    help: string;
+    liveChat: string;
     home: string;
     services: string;
     products: string;
