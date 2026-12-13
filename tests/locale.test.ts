@@ -1,8 +1,9 @@
 import { expect, test } from "bun:test";
 import { COMMON_MESSAGES, DEFAULT_LOCALE, isRtl, localeCookie, normalizeLocale, resolveLocale, SUPPORTED_LOCALES } from "../src/index";
 
-test("exposes exactly the KmerHosting phase-one locales", () => {
-  expect(SUPPORTED_LOCALES).toHaveLength(20);
+test("exposes exactly the KmerHosting locales", () => {
+  expect(SUPPORTED_LOCALES).toHaveLength(25);
+  for (const indian of ["hi", "bn", "ta", "te", "mr", "gu", "pa"]) expect(SUPPORTED_LOCALES).toContain(indian);
   expect(SUPPORTED_LOCALES).toContain("zh-Hans");
 });
 
@@ -10,6 +11,8 @@ test("normalizes browser and legacy Chinese values without accepting unsupported
   expect(normalizeLocale("fr-CM")).toBe("fr");
   expect(normalizeLocale("zh-CN")).toBe("zh-Hans");
   expect(normalizeLocale("cs")).toBeNull();
+  expect(normalizeLocale("ta-IN")).toBe("ta");
+  expect(normalizeLocale("pa-Guru-IN")).toBe("pa");
   expect(resolveLocale("cs", "xx")).toBe(DEFAULT_LOCALE);
 });
 
