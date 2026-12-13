@@ -1,6 +1,7 @@
 export const SUPPORTED_LOCALES = [
   "en", "fr", "es", "pt", "de", "zh-Hans", "ar", "hi", "bn", "id",
   "ja", "ru", "it", "ko", "tr", "vi", "ur", "nl", "pl", "fa",
+  "ta", "te", "mr", "gu", "pa",
 ] as const;
 
 export type KmerLocale = typeof SUPPORTED_LOCALES[number];
@@ -30,6 +31,11 @@ export const LOCALES: ReadonlyArray<{ code: KmerLocale; flag: string; label: str
   { code: "nl", flag: "🇳🇱", label: "Dutch", nativeLabel: "Nederlands" },
   { code: "pl", flag: "🇵🇱", label: "Polish", nativeLabel: "Polski" },
   { code: "fa", flag: "🇮🇷", label: "Persian / Farsi", nativeLabel: "فارسی" },
+  { code: "ta", flag: "🇮🇳", label: "Tamil", nativeLabel: "தமிழ்" },
+  { code: "te", flag: "🇮🇳", label: "Telugu", nativeLabel: "తెలుగు" },
+  { code: "mr", flag: "🇮🇳", label: "Marathi", nativeLabel: "मराठी" },
+  { code: "gu", flag: "🇮🇳", label: "Gujarati", nativeLabel: "ગુજરાતી" },
+  { code: "pa", flag: "🇮🇳", label: "Punjabi", nativeLabel: "ਪੰਜਾਬੀ" },
 ];
 
 const supported = new Set<string>(SUPPORTED_LOCALES);
