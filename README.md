@@ -10,6 +10,7 @@
 **The shared KmerHosting locale contract, in Rust.**
 
 [![CI](https://github.com/KmerHosting/i18n-rust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KmerHosting/i18n-rust/actions/workflows/ci.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Rust 1.85+](https://img.shields.io/badge/rust-1.85%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
 [![Ubuntu 24.04](https://img.shields.io/badge/CI-Ubuntu%2024.04-e95420.svg?logo=ubuntu&logoColor=white)](.github/workflows/ci.yml)
 
@@ -45,4 +46,4 @@ No dependency by default; the `serde` feature uses the TypeScript field names.
 
 ## License
 
-No license has been chosen for this crate yet.
+[GNU Affero General Public License v3.0](LICENSE).
