@@ -56,13 +56,8 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
 ```
 
-`tests/fixtures/typescript-parity.json` holds what the TypeScript package returns for a list of tricky inputs, plus every constant and message. To refresh it after a change in KmerHosting/i18n:
+`tests/fixtures/typescript-parity.json` holds what the TypeScript package returns for a list of tricky inputs, plus every constant and message. It was recorded once from KmerHosting/i18n (the TypeScript script that recorded it was removed so the repository holds only Rust; its history is in git). `cargo test --all-features` checks it.
 
-```bash
-bun scripts/typescript-parity.ts ../i18n/src/index.ts
-cargo test --all-features
-```
-
-Adding a locale means adding it to the TypeScript package and here (enum variant, `as_str`, `SUPPORTED_LOCALES`, `LOCALES`, `COMMON_MESSAGES`), then refreshing the fixture.
+Adding a locale means adding it to the TypeScript package and here (enum variant, `as_str`, `SUPPORTED_LOCALES`, `LOCALES`, `COMMON_MESSAGES`), then adding the new cases to the fixture.
 
 See [PORTING.md](PORTING.md) for the parity table.
