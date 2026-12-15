@@ -1,0 +1,60 @@
+name: CI
+# Every push to main and every pull request, on ubuntu-24.04 only:
+#   rust    rustfmt, clippy (warnings are errors, with and without the serde feature), tests
+#           (unit, TypeScript parity fixture, doc tests), rustdoc without warnings, release build
+#   audit   RustSec advisories for Cargo.lock (cargo audit)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: i18n-rust-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, tests, docs, release build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Formatting (cargo fmt)
+        run: cargo fmt --check
+      - name: Lints, default features
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Lints, all features
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+      - name: Tests, default features
+        run: cargo test --locked
+      - name: Tests, all features (serde)
+        run: cargo test --all-features --locked
+      - name: Documentation builds without warnings
+        run: cargo doc --no-deps --all-features --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: Release build
+        run: cargo build --release --all-features --locked
+
+  audit:
+    name: Dependency advisories (cargo audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - run: cargo audit --deny warnings
