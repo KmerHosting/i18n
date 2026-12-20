@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: i18n-rust-ci-${{ github.ref }}
+  group: i18n-ci-${{ github.ref }}
   cancel-in-progress: true
 
 defaults:

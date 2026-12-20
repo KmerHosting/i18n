@@ -6,7 +6,7 @@ rust-version = "1.85"
 publish = false
 license = "AGPL-3.0-only"
 description = "The shared KmerHosting locale contract: supported locales, negotiation rules, locale cookie and common messages (Rust port of @kmerhosting/i18n)."
-repository = "https://github.com/KmerHosting/i18n-rust"
+repository = "https://github.com/KmerHosting/i18n"
 keywords = ["i18n", "locale", "kmerhosting"]
 categories = ["internationalization"]
 
