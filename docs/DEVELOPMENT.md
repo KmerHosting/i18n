@@ -6,9 +6,9 @@ The details behind the [README](../README.md): architecture, configuration, scri
 
 ```toml
 [dependencies]
-kmerhosting-i18n = { git = "https://github.com/KmerHosting/i18n-rust", branch = "main" }
+kmerhosting-i18n = { git = "https://github.com/KmerHosting/i18n", branch = "main" }
 # with serde support:
-# kmerhosting-i18n = { git = "https://github.com/KmerHosting/i18n-rust", branch = "main", features = ["serde"] }
+# kmerhosting-i18n = { git = "https://github.com/KmerHosting/i18n", branch = "main", features = ["serde"] }
 ```
 
 ```rust
